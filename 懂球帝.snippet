@@ -1,8 +1,6 @@
 #!name=懂球帝去广告
-#!desc=适配 Quantumult X
-[rewrite_local]
-^https?://ap\.dongdianqiu\.com/plat/ url script-echo-response https://cdn.jsdelivr.net/gh/BF-157/Surge@main/scripts/dqd-plat.js
-^https?://ap\.dongdianqiu\.com/plat/ url reject-img
+# > 懂球帝
+# hostname = ap.dongqiudi.com
+host-keyword, apimg.qunliao.info, reject
 
-[mitm]
-hostname = ap.dongdianqiu.com
+^https?:\/\/ap\.dongqiudi\.com\/plat\/v url reject
