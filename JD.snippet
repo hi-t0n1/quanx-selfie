@@ -1,5 +1,6 @@
+
 # > 京东
-# hostname = api.m.jd.com, dns.jd.com
+# hostname = api.m.jd.com
 host-suffix, jzt.jd.com, reject
 host-suffix, img-x.jd.com, reject
 host-suffix, du.jd.com, reject
@@ -13,9 +14,8 @@ host-suffix, keplerapi.jd.com, reject
 host-suffix, mapi.m.jd.com, reject
 host-suffix, ad.3.cn, reject
 host-suffix, jd.c-ptsp.com.cn, reject
-# 屏蔽DNS
-host, dns.jd.com, reject
-IP-CIDR, 101.124.19.122/32, reject
-IP6-CIDR, 2402:db40:5100:1011::5/128, reject
 
-^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome) url script-response-body https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/jingdong/jingdong.js
+^http:\/\/\w{32}\.jddebug\.com\/diagnose\?.*$ url reject
+^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]).*$ url reject-dict
+^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome|basicConfig).*$ url script-response-body https://raw.githubusercontent.com/reawake97/bahamult-qx/refs/heads/main/jd_remove_ads.js
+
